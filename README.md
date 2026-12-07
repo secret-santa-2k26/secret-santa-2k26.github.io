@@ -1,2 +1,35 @@
-# secret-santa-2k26.github.io
-Secret Santa 2026 🎅 Pet House – a cat or dog break buddy for your desktop
+# 🎅 Secret Santa 2026 — Pet House
+
+A Christmas landing page with a gift to unwrap, and inside it **Pet House**: a desktop break buddy (cat or dog) for Mac and Windows.
+
+**Live page:** https://secret-santa-2k26.github.io
+
+## Sharing it
+Add the person's name to the link and the page greets them by name:
+
+```
+https://secret-santa-2k26.github.io/?name=Riya
+```
+
+## What's in here
+| Path | What it is |
+|---|---|
+| `index.html`, `assets/` | The landing page (served by GitHub Pages) |
+| `app/` | The Pet House desktop app (Electron) |
+| `release/` | The "how to open" notes that go inside each zip |
+| `.github/workflows/release.yml` | Builds the Mac + Windows zips |
+
+All artwork is original SVG and all sound is generated in code (the carol is the traditional, public-domain *We Wish You a Merry Christmas*; Santa's voice uses the visitor's built-in speech engine). The font is Fredoka (SIL Open Font License).
+
+## Making a new release
+Push a tag and GitHub Actions builds `PetHouse-mac.zip` and `PetHouse-windows.zip` and attaches them to a Release. The gift box always downloads the **latest** release.
+
+```
+git tag v1.0.1 && git push origin v1.0.1
+```
+
+## Running the app locally
+```
+cd app && npm install && npm start
+```
+Pick **1 min (try it)** for both timers to see a full round quickly.

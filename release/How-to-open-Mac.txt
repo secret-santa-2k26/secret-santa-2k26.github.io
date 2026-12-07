@@ -1,0 +1,25 @@
+🎁 PET HOUSE — HOW TO OPEN IT ON A MAC
+
+1. Drag "Pet House" into your Applications folder (optional, but tidy).
+2. Double-click "Pet House".
+   macOS will say it "could not verify" the app — that's only because
+   this is a homemade gift, not an App Store app. Click "Done".
+3. Open System Settings → Privacy & Security, scroll down, and click
+   "Open Anyway" next to "Pet House". Confirm with your password.
+4. That's it! You only need to do this once.
+
+Your pet lives in the menu bar (the 🐾 paw at the top of your screen).
+
+Prefer Terminal? This does steps 2–3 in one go:
+   xattr -dr com.apple.quarantine "/Applications/Pet House.app"
+
+HOW IT WORKS
+• Pick a cat or a dog, give them a name, choose your work time.
+• Their heart drains while you work. At 0% they take over your
+  screen — click "Feed me.." and enjoy a short break.
+• Every feeding unlocks a new toy, and outfits like a Santa hat.
+• Really need to skip a break? Click the ✕ in the corner — but your
+  pet starts over from Level 1.
+• To quit: click the paw in the menu bar → Quit Pet House.
+
+Merry Christmas! 🎄 — your Secret Santa

@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>🎅 Merry Christmas! A Secret Santa surprise</title>
+  <meta name="description" content="Your Secret Santa left you a little gift. Come and unwrap it!">
+  <meta property="og:title" content="🎅 Ho ho ho! You've got a Secret Santa gift">
+  <meta property="og:description" content="Your Secret Santa left you a little surprise. Come and unwrap it!">
+  <meta property="og:image" content="https://secret-santa-2k26.github.io/assets/og.png">
+  <meta property="og:type" content="website">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="theme-color" content="#0b1a3a">
+  <link rel="icon" href="assets/favicon.png">
+  <link rel="preload" href="app/renderer/fonts/fredoka.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/landing.css">
+</head>
+<body>
+  <!-- Intro: one tap so the browser lets us play sound -->
+  <div class="intro" id="intro">
+    <div class="intro-card">
+      <div class="intro-emoji">🎅</div>
+      <h2 id="introTitle">You've got a Christmas surprise!</h2>
+      <p>Turn your sound on for this one 🔊</p>
+      <button class="btn" id="open">Open it ✨</button>
+    </div>
+  </div>
+
+  <button class="mute" id="mute" aria-label="Sound on or off" title="Sound on/off">🔊</button>
+
+  <section class="hero">
+    <canvas id="snow" aria-hidden="true"></canvas>
+    <div class="stars" aria-hidden="true"></div>
+    <div class="moon" aria-hidden="true"></div>
+
+    <div class="hero-inner">
+      <div class="santa-wrap" id="santa" title="Click Santa!">
+        <div class="hoho" id="hoho" aria-hidden="true"><span>Ho</span> <span>ho</span> <span>ho!</span></div>
+        <svg class="santa" viewBox="0 0 400 470" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Santa laughing and waving">
+          <g class="santa-body">
+            <!-- boots & legs -->
+            <rect x="140" y="390" width="44" height="50" fill="#C1121F"/><rect x="216" y="390" width="44" height="50" fill="#C1121F"/>
+            <ellipse cx="156" cy="446" rx="44" ry="20" fill="#2B2118"/><ellipse cx="244" cy="446" rx="44" ry="20" fill="#2B2118"/>
+            <!-- left arm (resting) -->
+            <path d="M92 270 Q50 320 70 370" fill="none" stroke="#D62839" stroke-width="42" stroke-linecap="round"/>
+            <rect x="48" y="352" width="46" height="18" rx="9" fill="#fff" transform="rotate(10 71 361)"/>
+            <circle cx="74" cy="384" r="20" fill="#2D6A4F"/>
+            <!-- body -->
+            <ellipse cx="200" cy="320" rx="122" ry="112" fill="#D62839"/>
+            <ellipse cx="168" cy="290" rx="40" ry="56" fill="#fff" opacity=".08"/>
+            <rect x="186" y="218" width="28" height="210" rx="14" fill="#fff"/>
+            <rect x="78" y="318" width="244" height="32" fill="#2B2118"/>
+            <rect x="174" y="310" width="52" height="48" rx="6" fill="none" stroke="#FFD166" stroke-width="9"/>
+            <path d="M82 410 Q200 450 318 410" fill="none" stroke="#fff" stroke-width="22" stroke-linecap="round"/>
+            <!-- waving arm -->
+            <g class="wave-arm">
+              <path d="M300 262 Q352 236 362 168" fill="none" stroke="#D62839" stroke-width="42" stroke-linecap="round"/>
+              <rect x="338" y="150" width="48" height="18" rx="9" fill="#fff" transform="rotate(-10 362 159)"/>
+              <circle cx="364" cy="132" r="22" fill="#2D6A4F"/>
+              <ellipse cx="346" cy="124" rx="8" ry="12" fill="#2D6A4F" transform="rotate(-30 346 124)"/>
+            </g>
+            <!-- head -->
+            <g class="santa-head">
+              <circle cx="200" cy="168" r="64" fill="#F7C9A9"/>
+              <circle cx="160" cy="186" r="14" fill="#F28B82" opacity=".6"/><circle cx="240" cy="186" r="14" fill="#F28B82" opacity=".6"/>
+              <!-- beard -->
+              <path d="M128 168 Q122 214 142 250 Q150 282 176 290 Q200 306 224 290 Q250 282 258 250 Q278 214 272 168 Q258 214 230 212 Q200 220 170 212 Q142 214 128 168 Z" fill="#fff"/>
+              <g fill="#fff"><circle cx="134" cy="226" r="16"/><circle cx="266" cy="226" r="16"/><circle cx="150" cy="262" r="18"/><circle cx="250" cy="262" r="18"/><circle cx="200" cy="292" r="18"/></g>
+              <!-- laughing mouth -->
+              <path class="santa-mouth" d="M178 214 Q200 252 222 214 Z" fill="#7A1E1E"/>
+              <!-- mustache -->
+              <path d="M200 200 Q176 186 156 204 Q170 216 200 206 Q230 216 244 204 Q224 186 200 200 Z" fill="#fff" stroke="#e9eef5" stroke-width="2"/>
+              <circle cx="200" cy="190" r="12" fill="#F28B82"/>
+              <!-- happy eyes -->
+              <g fill="none" stroke="#2B2118" stroke-width="5" stroke-linecap="round"><path d="M168 166 Q178 154 188 166"/><path d="M212 166 Q222 154 232 166"/></g>
+              <g fill="#fff"><path d="M160 148 Q178 136 192 146 Q178 142 162 152 Z"/><path d="M240 148 Q222 136 208 146 Q222 142 238 152 Z"/></g>
+              <!-- hat -->
+              <path d="M136 124 C140 60 230 20 300 66 C272 70 256 92 266 126 Z" fill="#D62839"/>
+              <path d="M200 58 C236 44 270 48 292 64" fill="none" stroke="#A4161A" stroke-width="5" opacity=".6"/>
+              <rect x="124" y="110" width="152" height="34" rx="17" fill="#fff"/>
+              <circle cx="304" cy="68" r="20" fill="#fff"/>
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h1>Merry Christmas<span class="nowrap"><span id="name"></span>! 🎄</span></h1>
+      <p class="msg">Your Secret Santa has a little gift for you: a tiny buddy who keeps you company while you work, reminds you to take breaks, and gets happier (and fancier!) every time you feed them.</p>
+      <a class="scroll-cue" href="#gift">Scroll down to unwrap it <span>↓</span></a>
+    </div>
+
+    <svg class="town" viewBox="0 0 1440 220" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+      <g fill="#14214a">
+        <rect x="0" y="120" width="180" height="100"/><polygon points="-10,122 90,60 190,122"/>
+        <rect x="150" y="90" width="150" height="130"/><polygon points="140,92 225,30 310,92"/><rect x="255" y="38" width="22" height="40"/>
+        <rect x="300" y="140" width="200" height="80"/><polygon points="290,142 400,80 510,142"/>
+        <rect x="500" y="100" width="140" height="120"/><polygon points="490,102 570,44 650,102"/>
+        <rect x="640" y="130" width="220" height="90"/><polygon points="630,132 750,70 870,132"/><rect x="800" y="70" width="22" height="40"/>
+        <rect x="860" y="96" width="160" height="124"/><polygon points="850,98 940,36 1030,98"/>
+        <rect x="1020" y="140" width="180" height="80"/><polygon points="1010,142 1110,82 1210,142"/>
+        <rect x="1200" y="110" width="250" height="110"/><polygon points="1190,112 1320,50 1450,112"/>
+      </g>
+      <g fill="#fff" opacity=".9">
+        <path d="M-10 122 L90 60 L190 122 L170 122 L90 72 L10 122Z"/><path d="M140 92 L225 30 L310 92 L292 92 L225 42 L158 92Z"/>
+        <path d="M290 142 L400 80 L510 142 L490 142 L400 92 L310 142Z"/><path d="M490 102 L570 44 L650 102 L632 102 L570 56 L508 102Z"/>
+        <path d="M630 132 L750 70 L870 132 L850 132 L750 82 L650 132Z"/><path d="M850 98 L940 36 L1030 98 L1012 98 L940 48 L868 98Z"/>
+        <path d="M1010 142 L1110 82 L1210 142 L1190 142 L1110 94 L1030 142Z"/><path d="M1190 112 L1320 50 L1450 112 L1430 112 L1320 62 L1210 112Z"/>
+      </g>
+      <g class="win" fill="#FFD166">
+        <rect x="40" y="150" width="26" height="26" rx="3"/><rect x="110" y="150" width="26" height="26" rx="3"/><rect x="190" y="120" width="24" height="30" rx="3"/>
+        <rect x="250" y="160" width="24" height="30" rx="3"/><rect x="350" y="160" width="28" height="24" rx="3"/><rect x="430" y="160" width="28" height="24" rx="3"/>
+        <rect x="540" y="130" width="24" height="28" rx="3"/><rect x="590" y="170" width="24" height="28" rx="3"/><rect x="690" y="160" width="28" height="24" rx="3"/>
+        <rect x="780" y="160" width="28" height="24" rx="3"/><rect x="900" y="130" width="26" height="28" rx="3"/><rect x="960" y="170" width="26" height="28" rx="3"/>
+        <rect x="1060" y="165" width="28" height="24" rx="3"/><rect x="1130" y="165" width="28" height="24" rx="3"/><rect x="1260" y="140" width="28" height="28" rx="3"/><rect x="1360" y="150" width="28" height="28" rx="3"/>
+      </g>
+      <path d="M0 210 Q360 180 720 206 T1440 200 V220 H0Z" fill="#fff"/>
+    </svg>
+  </section>
+
+  <section class="gift-sec" id="gift">
+    <h2>A little something for you</h2>
+    <p class="sub">Go on, it's yours. 🎁</p>
+
+    <div class="gift" id="giftBox" role="button" tabindex="0" aria-label="Unwrap your gift">
+      <div class="peek peek-cat" id="peekCat"></div>
+      <div class="peek peek-dog" id="peekDog"></div>
+      <svg class="box" viewBox="0 0 300 300" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <rect x="46" y="128" width="208" height="160" rx="10" fill="#E63946"/>
+        <rect x="46" y="128" width="208" height="22" fill="#000" opacity=".1"/>
+        <rect x="136" y="128" width="28" height="160" fill="#FFD166"/>
+        <g fill="#fff" opacity=".25"><circle cx="80" cy="180" r="6"/><circle cx="104" cy="240" r="6"/><circle cx="212" cy="196" r="6"/><circle cx="196" cy="256" r="6"/><circle cx="80" cy="262" r="4"/><circle cx="226" cy="150" r="4"/></g>
+        <g class="lid">
+          <rect x="34" y="96" width="232" height="42" rx="10" fill="#F25C6A"/>
+          <rect x="136" y="96" width="28" height="42" fill="#FFD166"/>
+          <g class="bow">
+            <ellipse cx="122" cy="80" rx="30" ry="18" transform="rotate(-25 122 80)" fill="#FFD166" stroke="#E0A800" stroke-width="4"/>
+            <ellipse cx="178" cy="80" rx="30" ry="18" transform="rotate(25 178 80)" fill="#FFD166" stroke="#E0A800" stroke-width="4"/>
+            <path d="M144 96 L124 124 M156 96 L176 124" stroke="#E0A800" stroke-width="8" stroke-linecap="round"/>
+            <circle cx="150" cy="92" r="13" fill="#FFC233" stroke="#E0A800" stroke-width="4"/>
+          </g>
+        </g>
+      </svg>
+      <div class="tag" id="tag">Unwrap me!</div>
+      <div class="gift-confetti" id="giftFx"></div>
+    </div>
+    <p class="gift-hint" id="giftHint">👆 Click the gift to unwrap it</p>
+
+    <div class="after" id="after" hidden>
+      <h3>🎉 Meet <b>Pet House</b>, your new desk buddy!</h3>
+      <p class="lead">Pick a <b>cat</b> or a <b>dog</b> and start your work timer. Their heart drains while you work. When it hits 0%, they take over your screen and ask to be fed, so you get a proper break. Every feeding unlocks new toys for their room and festive outfits like a Santa hat.</p>
+      <div class="dl-status" id="dlStatus"></div>
+
+      <div class="steps" id="steps"></div>
+
+      <div class="dl-row">
+        <a class="btn" id="dlMac" href="#">⬇ Download for Mac</a>
+        <a class="btn alt" id="dlWin" href="#">⬇ Download for Windows</a>
+      </div>
+      <p class="small">Works on macOS 12+ (Intel &amp; Apple Silicon) and Windows 10/11. No account, no internet needed once it's open.</p>
+    </div>
+  </section>
+
+  <footer>Made with ❤️ by your Secret Santa · Christmas 2026</footer>
+
+  <script src="app/renderer/pets.js"></script>
+  <script src="app/renderer/sounds.js"></script>
+  <script src="assets/landing.js"></script>
+</body>
+</html>
