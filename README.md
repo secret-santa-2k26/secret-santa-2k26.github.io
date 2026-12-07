@@ -22,11 +22,7 @@ https://secret-santa-2k26.github.io/?name=Riya
 All artwork is original SVG and all sound is generated in code (the carol is the traditional, public-domain *We Wish You a Merry Christmas*; Santa's voice uses the visitor's built-in speech engine). The font is Fredoka (SIL Open Font License).
 
 ## Making a new release
-Push a tag and GitHub Actions builds `PetHouse-mac.zip` and `PetHouse-windows.zip` and attaches them to a Release. The gift box always downloads the **latest** release.
-
-```
-git tag v1.0.1 && git push origin v1.0.1
-```
+Any push to `main` that changes `app/`, `release/` or the workflow makes GitHub Actions build `PetHouse-mac.zip` and `PetHouse-windows.zip` and publish them as a new Release. You can also run it by hand: **Actions → Build Pet House → Run workflow**. The gift box always downloads the **latest** release.
 
 ## Running the app locally
 ```

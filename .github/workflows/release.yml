@@ -1,9 +1,11 @@
 name: Build Pet House
 
-# Push a tag like v1.0.0 to build the Mac + Windows zips and publish them as a GitHub Release.
+# Builds the Mac + Windows zips and publishes them as a GitHub Release whenever the app changes
+# on main (or when run by hand from the Actions tab). The gift box always downloads the latest one.
 on:
   push:
-    tags: ['v*']
+    branches: [main]
+    paths: ['app/**', 'release/**', '.github/workflows/release.yml']
   workflow_dispatch:
 
 permissions:
@@ -60,8 +62,9 @@ jobs:
         with: { path: out, merge-multiple: true }
       - uses: softprops/action-gh-release@v2
         with:
-          tag_name: ${{ github.ref_type == 'tag' && github.ref_name || format('build-{0}', github.run_number) }}
-          name: Pet House ${{ github.ref_type == 'tag' && github.ref_name || format('build {0}', github.run_number) }}
+          tag_name: v1.0.${{ github.run_number }}
+          name: Pet House v1.0.${{ github.run_number }}
+          target_commitish: ${{ github.sha }}
           make_latest: true
           body: |
             🎁 Pet House — your Secret Santa break buddy.
