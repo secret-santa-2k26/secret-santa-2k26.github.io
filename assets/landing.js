@@ -134,32 +134,61 @@
     other: `<h4>💻 Pet House is a desktop app</h4><p class="note" style="margin:0">It runs on <b>Mac</b> and <b>Windows</b> computers. Open this page on your laptop to download it, or pick a version below.</p>`,
   };
 
+  /* ---------- download pop-up ---------- */
+  const modal = $('#dlModal');
+  let chosen = null;
+  const OS_LABEL = { mac: 'Mac', windows: 'Windows' };
+
+  function openModal() {
+    $('#dlPick').hidden = false;
+    $('#dlDone').hidden = true;
+    document.querySelectorAll('.choice').forEach((c) => c.classList.toggle('mine', c.dataset.os === OS));
+    $('#dlMobile').hidden = OS !== 'mobile';
+    modal.hidden = false;
+    document.body.classList.add('locked');
+    setTimeout(() => (modal.querySelector('.choice.mine') || modal.querySelector('.choice')).focus(), 350);
+  }
+  function closeModal() {
+    modal.hidden = true;
+    document.body.classList.remove('locked');
+    showAfter();
+  }
+  function choose(os) {
+    chosen = os;
+    snd.pop();
+    download(os);
+    $('#dlDoneTitle').textContent = `Downloading for ${OS_LABEL[os]}… 🎉`;
+    $('#dlSteps').innerHTML = STEPS[os];
+    $('#dlPick').hidden = true;
+    $('#dlDone').hidden = false;
+    $('#dlGotIt').focus();
+  }
+  function showAfter() {
+    const after = $('#after');
+    $('#steps').innerHTML = STEPS[chosen || (OS === 'mac' || OS === 'windows' ? OS : 'other')];
+    if (after.hidden) {
+      after.hidden = false;
+      setTimeout(() => after.scrollIntoView({ behavior: 'smooth', block: 'start' }), 50);
+    }
+  }
+
+  modal.querySelectorAll('.choice').forEach((c) => c.addEventListener('click', () => choose(c.dataset.os)));
+  document.querySelectorAll('.dl-row [data-os]').forEach((b) => b.addEventListener('click', () => { chosen = b.dataset.os; download(chosen); $('#steps').innerHTML = STEPS[chosen]; }));
+  $('#dlClose').onclick = closeModal;
+  $('#dlGotIt').onclick = closeModal;
+  $('#dlBack').onclick = () => { $('#dlPick').hidden = false; $('#dlDone').hidden = true; };
+  modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && !modal.hidden) closeModal(); });
+
   function unwrap() {
-    if (box.classList.contains('open')) return;
+    if (box.classList.contains('open')) { openModal(); return; }
     snd.unlock();
     box.classList.add('open');
     $('#giftHint').style.opacity = 0;
     snd.pop(); burst();
     setTimeout(() => { snd.fanfare(); snd.voice('cat'); }, 350);
     setTimeout(() => snd.voice('dog', 2), 1100);
-
-    const after = $('#after');
-    const desktop = OS === 'mac' || OS === 'windows';
-    $('#steps').innerHTML = STEPS[desktop ? OS : 'other'];
-    $('#dlMac').href = DL.mac;
-    $('#dlWin').href = DL.windows;
-    if (desktop) {
-      const other = OS === 'mac' ? $('#dlWin') : $('#dlMac');
-      other.classList.add('secondary');
-      (OS === 'mac' ? $('#dlMac') : $('#dlWin')).textContent = '⬇ Download again';
-      other.textContent = OS === 'mac' ? 'Need the Windows version?' : 'Need the Mac version?';
-      $('#dlStatus').textContent = `✅ Your gift is downloading for ${OS === 'mac' ? 'Mac' : 'Windows'}…`;
-      setTimeout(() => download(OS), 1400);
-    }
-    setTimeout(() => {
-      after.hidden = false;
-      after.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    }, 1700);
+    setTimeout(openModal, 1500);
   }
   box.addEventListener('click', unwrap);
   box.addEventListener('keydown', (e) => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); unwrap(); } });

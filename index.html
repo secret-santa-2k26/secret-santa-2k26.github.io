@@ -148,17 +148,47 @@
     <div class="after" id="after" hidden>
       <h3>🎉 Meet <b>Pet House</b>, your new desk buddy!</h3>
       <p class="lead">Pick a <b>cat</b> or a <b>dog</b> and start your work timer. Their heart drains while you work. When it hits 0%, they take over your screen and ask to be fed, so you get a proper break. Every feeding unlocks new toys for their room and festive outfits like a Santa hat.</p>
-      <div class="dl-status" id="dlStatus"></div>
-
       <div class="steps" id="steps"></div>
 
       <div class="dl-row">
-        <a class="btn" id="dlMac" href="#">⬇ Download for Mac</a>
-        <a class="btn alt" id="dlWin" href="#">⬇ Download for Windows</a>
+        <button class="btn" data-os="mac">🍎 Download for Mac</button>
+        <button class="btn alt" data-os="windows">🪟 Download for Windows</button>
       </div>
       <p class="small">Works on macOS 12+ (Intel &amp; Apple Silicon) and Windows 10/11. No account, no internet needed once it's open.</p>
     </div>
   </section>
+
+  <!-- Download pop-up, shown after the gift is unwrapped -->
+  <div class="dl-modal" id="dlModal" hidden>
+    <div class="dl-card" role="dialog" aria-modal="true" aria-labelledby="dlTitle">
+      <button class="dl-close" id="dlClose" aria-label="Close">✕</button>
+      <div id="dlPick">
+        <div class="dl-emoji">🎁</div>
+        <h3 id="dlTitle">Your gift is ready!</h3>
+        <p class="dl-sub">Which computer are you using?</p>
+        <p class="dl-mobile" id="dlMobile" hidden>📱 Pet House runs on a Mac or Windows computer. Open this link on your laptop to install it.</p>
+        <div class="dl-choices">
+          <button class="choice" data-os="mac">
+            <span class="os-ico">🍎</span><b>Mac</b><small>macOS 12 or newer</small>
+            <span class="rec">✓ Your computer</span>
+          </button>
+          <button class="choice" data-os="windows">
+            <span class="os-ico">🪟</span><b>Windows</b><small>Windows 10 or 11</small>
+            <span class="rec">✓ Your computer</span>
+          </button>
+        </div>
+      </div>
+      <div id="dlDone" hidden>
+        <div class="dl-emoji">⬇️</div>
+        <h3 id="dlDoneTitle">Downloading…</h3>
+        <div class="dl-steps" id="dlSteps"></div>
+        <div class="dl-done-row">
+          <button class="btn" id="dlGotIt">Got it 🎄</button>
+          <button class="linkish" id="dlBack">← Pick the other computer</button>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <footer>Made with ❤️ by your Secret Santa · Christmas 2026</footer>
 
